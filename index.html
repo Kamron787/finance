@@ -40,8 +40,8 @@ section{padding:24px 0;border-bottom:1px solid var(--line)}
 .mon button{background:transparent;border-color:var(--line);color:inherit;width:44px;padding:0}
 .mt{display:flex;flex-direction:column;align-items:center;text-align:center;flex:1}.mt b{font:600 17px 'Space Grotesk',sans-serif;white-space:nowrap}.mt small{font-size:13px;color:var(--mut);line-height:1.3}
 .lbl{font-size:14px;color:var(--mut)}
-.netl{margin-top:18px}
-.big{font:700 clamp(38px,11vw,56px)/1.05 'Space Grotesk',sans-serif;margin:4px 0 0;white-space:nowrap}
+.netl{margin-top:18px;text-align:center;font-size:16px;font-weight:500}
+.big{font:700 clamp(40px,12vw,60px)/1.05 'Space Grotesk',sans-serif;margin:4px 0 0;white-space:nowrap;text-align:center}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;text-align:left;padding:14px;border-radius:18px;border:2px solid transparent;min-height:96px;position:relative;overflow:hidden}
 .th{display:flex;align-items:center;gap:8px;width:100%}.tile .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff}
@@ -60,7 +60,7 @@ section{padding:24px 0;border-bottom:1px solid var(--line)}
 .lg i{width:12px;height:12px;border-radius:3px}.lg span:nth-child(2){overflow-wrap:anywhere;line-height:1.3}
 .lg .num{font-size:14px}.lg em{font-style:normal;color:var(--mut);font-size:12px;margin-left:4px}
 @media(max-width:380px){.pie{grid-template-columns:1fr;justify-items:center}.leg{width:100%}}
-.mpick{background:none;border:0;padding:4px 10px;color:inherit;border-radius:10px}.mpick b::after{content:' ▾';font-size:12px;color:var(--mut)}
+.mon .mpick{width:auto;background:none;border:0;padding:4px 10px;color:inherit;border-radius:10px;position:relative}.mpick b{position:relative}.mpick b::after{content:'▾';position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:5px;font-size:12px;color:var(--mut)}
 .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}.mgrid button[aria-pressed=true]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .yr{display:flex;align-items:center;justify-content:space-between}.yr b{font:600 18px 'Space Grotesk',sans-serif}.yr button{width:44px;padding:0}
 </style>
@@ -82,7 +82,7 @@ section{padding:24px 0;border-bottom:1px solid var(--line)}
 .amt{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:6px}#qat{font-size:14px;line-height:1.2;color:var(--mut)}#qat[aria-expanded=true]{color:var(--ink);border-color:var(--ink)}
 .amt input{font:700 24px 'Space Grotesk',sans-serif;min-height:54px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.chips button{border-radius:999px;flex:1 1 auto}
+.chips button{border-radius:999px;flex:1 1 auto;min-height:36px;padding:0 12px;font-size:15px}.chips{gap:5px}
 .more{margin-top:8px;background:none;border:0;padding:0 2px;color:var(--mut);font-size:14px}
 .qa{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .qa button{font-size:14px;flex:1 0 auto}
@@ -105,7 +105,7 @@ section{padding:24px 0;border-bottom:1px solid var(--line)}
 .hint{font-size:14px;color:var(--mut);margin:6px 0 10px}
 #pres{font-size:14px;margin-top:8px}
 </style>
-<section>
+<section class="ps">
   <button class="exp" id="pt" aria-expanded="false"><span>Вставить данные</span><b class="sg">+</b></button>
   <div id="pbox" hidden>
   <textarea id="raw" aria-label="Вставить данные"></textarea>
@@ -119,6 +119,37 @@ section{padding:24px 0;border-bottom:1px solid var(--line)}
 .bar i b{display:block;height:100%;background:var(--red)}.bar .num{color:var(--red)}
 .empty{color:var(--mut);font-size:15px}
 </style>
+
+<details class="more-box">
+  <summary>Дополнительно</summary>
+  <div class="subs">
+<details class="sub">
+  <summary>Правила категорий</summary>
+  <p class="hint">Если в названии магазина есть это слово, операция сама попадёт в нужную категорию.</p>
+  <div id="rules"></div>
+  <div class="rule"><input id="rk" placeholder="Слово, напр. KORZINKA"><select id="rc"></select><button class="pri" id="radd" aria-label="Добавить правило">+</button></div>
+  <h2 style="margin-top:22px">Свои категории</h2>
+  <p class="hint">Добавь свою категорию, и она появится в кнопках, при редактировании и в правилах.</p>
+  <div id="ucats"></div>
+  <div class="rule"><input id="ucn" placeholder="Название, напр. Кафе"><select id="uct"><option value="e">Расход</option><option value="i">Приход</option></select><button class="pri" id="ucadd" aria-label="Добавить категорию">+</button></div>
+  <p class="hint" id="ucmsg"></p>
+</details>
+<details class="sub" id="cloud">
+  <summary>Облако (Google Таблица)</summary>
+  <p class="hint">Вставь ссылку скрипта и ключ. Данные будут храниться в твоей Google Таблице и подтягиваться на любом устройстве.</p>
+  <input id="cu" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" style="margin-bottom:6px">
+  <input id="ck" placeholder="Ключ" autocomplete="off">
+  <div class="btns"><button class="pri" id="cconn">Подключить</button><button id="csync">Синхронизировать</button><button id="coff">Отключить</button></div>
+  <p class="hint" id="cst" aria-live="polite"></p>
+</details>
+<details class="sub">
+  <summary>Резервная копия</summary>
+  <p class="hint">Скопируй текст и сохрани его где-нибудь, например в «Избранном» Telegram. Чтобы восстановить, вставь его сюда и нажми «Загрузить».</p>
+  <textarea id="bk"></textarea>
+  <div class="btns"><button id="bcopy">Скопировать</button><button id="bload">Загрузить</button><span id="bmsg" class="hint"></span></div>
+</details>
+  </div>
+</details>
 
 <style>
 .day{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 15px 'Space Grotesk',sans-serif;color:var(--ink);background:var(--card);border-radius:8px;padding:7px 12px;margin:18px 0 2px}.day small{font:400 13px Inter,sans-serif;color:var(--mut)}
@@ -135,40 +166,16 @@ section{padding:24px 0;border-bottom:1px solid var(--line)}
 </section>
 
 <style>
-details{padding:16px 0;border-bottom:1px solid var(--line)}
-summary{font:600 18px 'Space Grotesk',sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:'+';font:500 22px/1 'Space Grotesk',sans-serif;min-width:1.2em;text-align:center}details[open] summary::after{content:'−'}
+details{padding:16px 0;border-bottom:1px solid var(--line)}section.ps{padding:16px 0}
+details.sub{border-bottom:1px solid var(--line);padding:6px 0}details.sub:last-child{border-bottom:0}details.sub summary{font-size:16px;font-weight:500}.subs{border-left:2px solid var(--line);padding-left:14px;margin-top:4px}
+summary{font:600 18px 'Space Grotesk',sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:'+';font:500 22px/1 'Space Grotesk',sans-serif;min-width:1.2em;text-align:center}details[open]>summary::after{content:'−'}
 .rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-bottom:6px;align-items:center}
 .rule span{overflow-wrap:anywhere}
 .rule button{padding:0}
 #bk{min-height:90px;font-size:13px}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 </style>
-<details>
-  <summary>Правила категорий</summary>
-  <p class="hint">Если в названии магазина есть это слово, операция сама попадёт в нужную категорию.</p>
-  <div id="rules"></div>
-  <div class="rule"><input id="rk" placeholder="Слово, напр. KORZINKA"><select id="rc"></select><button class="pri" id="radd" aria-label="Добавить правило">+</button></div>
-  <h2 style="margin-top:22px">Свои категории</h2>
-  <p class="hint">Добавь свою категорию, и она появится в кнопках, при редактировании и в правилах.</p>
-  <div id="ucats"></div>
-  <div class="rule"><input id="ucn" placeholder="Название, напр. Кафе"><select id="uct"><option value="e">Расход</option><option value="i">Приход</option></select><button class="pri" id="ucadd" aria-label="Добавить категорию">+</button></div>
-  <p class="hint" id="ucmsg"></p>
-</details>
-<details id="cloud">
-  <summary>Облако (Google Таблица)</summary>
-  <p class="hint">Вставь ссылку скрипта и ключ. Данные будут храниться в твоей Google Таблице и подтягиваться на любом устройстве.</p>
-  <input id="cu" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" style="margin-bottom:6px">
-  <input id="ck" placeholder="Ключ" autocomplete="off">
-  <div class="btns"><button class="pri" id="cconn">Подключить</button><button id="csync">Синхронизировать</button><button id="coff">Отключить</button></div>
-  <p class="hint" id="cst" aria-live="polite"></p>
-</details>
-<details>
-  <summary>Резервная копия</summary>
-  <p class="hint">Скопируй текст и сохрани его где-нибудь, например в «Избранном» Telegram. Чтобы восстановить, вставь его сюда и нажми «Загрузить».</p>
-  <textarea id="bk"></textarea>
-  <div class="btns"><button id="bcopy">Скопировать</button><button id="bload">Загрузить</button><span id="bmsg" class="hint"></span></div>
-</details>
-<p class="hint" style="padding:16px 0 40px">Версия 13</p>
+<p class="hint" style="padding:16px 0 40px">Версия 17</p>
 </div>
 
 <style>
@@ -322,7 +329,7 @@ function render(){
   const rv=$('rc').value;$('rc').innerHTML=[...new Set([...ECATS(),...ICATS_()])].map(c=>`<option>${esc(c)}</option>`).join('');if(rv)$('rc').value=rv;
 }
 
-$('qa').innerHTML=[5000,10000,20000,50000,100000].map(v=>`<button data-v="${v}">+${v.toLocaleString('ru-RU')}</button>`).join('');
+$('qa').innerHTML=[5000,10000,20000,25000,50000,100000,200000].map(v=>`<button data-v="${v}">+${v.toLocaleString('ru-RU')}</button>`).join('');
 $('qa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const cur=pnum($('a').value)||0;$('a').value=(cur+ +b.dataset.v).toLocaleString('ru-RU')});
 $('kind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;for(const x of $('kind').children)x.setAttribute('aria-pressed',x===b);render()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;render()});
@@ -362,7 +369,7 @@ $('radd').addEventListener('click',()=>{const k=$('rk').value.trim();if(!k)retur
 $('ucadd').addEventListener('click',()=>{const n=$('ucn').value.trim();if(!n)return;if([...ECATS(),...ICATS_()].includes(n)){$('ucmsg').textContent='Такая категория уже есть';return}S.cats=[...(S.cats||[]),{n,t:$('uct').value}];$('ucn').value='';$('ucmsg').textContent='Добавлено: '+n;persist()});
 $('ucats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=S.cats[+b.dataset.u];S.cats=S.cats.filter((_,i)=>i!==+b.dataset.u);for(const t of S.tx)if(t.cat===c.n)t.cat='Прочее';S.rules=S.rules.filter(r=>r.c!==c.n);$('ucmsg').textContent='Удалено: '+c.n+'. Её операции перенесены в «Прочее»';persist()});
 $('rules').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.rules.splice(+b.dataset.r,1);persist()});
-document.querySelector('details:last-of-type').addEventListener('toggle',e=>{if(e.target.open)$('bk').value=JSON.stringify(S)});
+document.querySelector('details.sub:last-of-type').addEventListener('toggle',e=>{if(e.target.open)$('bk').value=JSON.stringify(S)});
 $('bcopy').addEventListener('click',async()=>{$('bk').value=JSON.stringify(S);try{await navigator.clipboard.writeText($('bk').value);$('bmsg').textContent='Скопировано'}catch(err){$('bk').select();$('bmsg').textContent='Выдели текст и скопируй вручную'}});
 $('bload').addEventListener('click',()=>{try{const d=JSON.parse($('bk').value);if(!Array.isArray(d.tx))throw 0;S=d;S.rules=S.rules||DEF_RULES.slice();$('bmsg').textContent='Загружено';persist()}catch(err){$('bmsg').textContent='Текст не похож на резервную копию'}});
 
@@ -391,6 +398,7 @@ async function cloudPull(){
 $('cconn').addEventListener('click',()=>{const url=$('cu').value.trim(),key=$('ck').value.trim();if(!/^https:\/\/script\.google\.com\//.test(url)||!key){cst('Нужна ссылка вида https://script.google.com/… и ключ');return}CL={url,key};try{localStorage.setItem('fin-cloud',JSON.stringify(CL))}catch(e){}cloudPull()});
 $('csync').addEventListener('click',()=>{if(!CL){cst('Сначала подключи облако');return}cloudPull()});
 $('coff').addEventListener('click',()=>{CL=null;try{localStorage.removeItem('fin-cloud')}catch(e){}cst('Облако отключено, данные остаются на телефоне')});
+if(window.claude&&claude.use)$('cloud').hidden=true;
 if(CL){$('cu').value=CL.url;$('ck').value=CL.key;cst('Подключено')}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cloudPull()});
 render();
