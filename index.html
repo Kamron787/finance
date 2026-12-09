@@ -166,7 +166,7 @@ section{padding:24px 0;border-bottom:1px solid var(--line)}
 </section>
 
 <style>
-details{padding:16px 0;border-bottom:1px solid var(--line)}section.ps{padding:16px 0}
+details{padding:16px 0;border-bottom:1px solid var(--line)}section.ps{padding:16px 0}#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:90vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 details.sub{border-bottom:1px solid var(--line);padding:6px 0}details.sub:last-child{border-bottom:0}details.sub summary{font-size:16px;font-weight:500}.subs{border-left:2px solid var(--line);padding-left:14px;margin-top:4px}
 summary{font:600 18px 'Space Grotesk',sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:'+';font:500 22px/1 'Space Grotesk',sans-serif;min-width:1.2em;text-align:center}details[open]>summary::after{content:'−'}
 .rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-bottom:6px;align-items:center}
@@ -175,7 +175,7 @@ summary{font:600 18px 'Space Grotesk',sans-serif;cursor:pointer;min-height:44px;
 #bk{min-height:90px;font-size:13px}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 </style>
-<p class="hint" style="padding:16px 0 40px">Версия 17</p>
+<p class="hint" style="padding:16px 0 40px">Версия 18</p>
 </div>
 
 <style>
@@ -391,7 +391,7 @@ async function cloudPull(){
     if(n||(S.up||0)>(j.up||0)){if(n)S.up=Date.now();await api('save',JSON.stringify(S))}
     try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
     if(ib.length)await api('clear','','&n='+ib.length);
-    render();cst(n?'Синхронизировано, новых операций: '+n:'Синхронизировано');
+    render();cst(n?'Синхронизировано, новых операций: '+n:'Синхронизировано');if(n)toast('Добавлено из уведомлений: '+n);
   }catch(e){cst('Ошибка облака: '+e.message)}
   pulling=false;
 }
@@ -401,6 +401,9 @@ $('coff').addEventListener('click',()=>{CL=null;try{localStorage.removeItem('fin
 if(window.claude&&claude.use)$('cloud').hidden=true;
 if(CL){$('cu').value=CL.url;$('ck').value=CL.key;cst('Подключено')}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cloudPull()});
+window.addEventListener('focus',()=>cloudPull());window.addEventListener('pageshow',()=>cloudPull());window.addEventListener('online',()=>cloudPull());
+setInterval(()=>{if(document.visibilityState==='visible')cloudPull()},30000);
+function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3500)}
 render();
 cloudPull();
 
